@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<HTML>
+    <head>
+        <title>"Saakshi agro"</title>
+        <link rel="stylesheet" href="saaksi-styles.css">
+    </head>
+    <body>
+        <!-- TOAST -->
+<div id="toast"></div>
+
+<!-- LOGIN PAGE -->
+<div id="login-page" class="page active">
+  <div class="login-card">
+    <div class="login-logo"><img src="images/saakshi logo.png" alt=""Saakshi Agro"></div>
+    <div class="login-brand">SAAKSHI AGRO</div>
+    <div class="login-sub">Empowering Farmers with Quality Supplies</div>
+    <label>Enter email:</label>
+    <input type="email" id="login-email" placeholder="you@example.com" />
+    <label>Password:</label>
+    <input type="password" id="login-pass" placeholder="••••••••" />
+    <button class="btn-login" onclick="doLogin()">USER LOGIN</button>
+    <button class="btn-login" onclick="doSignup()">SIGN UP</button>
+    <button class="btn-login" onclick="adminLogin()">ADMIN LOGIN</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="main-nav" style="display:none;">
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon"><img src="images/saakshi logo.png" alt="Saakshi Agro"></div>
+    <span>SAAKSHI AGRO</span>
+  </div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" id="nav-home">Home</a>
+    <a onclick="showPage('products')" id="nav-products">Products</a>
+    <a onclick="showPage('offers')" id="nav-offers">Offers</a>
+    <a onclick="showPage('reviews')" id="nav-reviews">Reviews</a>
+    <a onclick="showPage('contact')" id="nav-contact">Contact</a>
+    <button class="cart-btn" onclick="showPage('cart')">
+      🛒<span class="cart-count" id="cart-count">0</span>
+      <button onclick="logout()" class="btn-cart">Logout</button>
+    </button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home-page" class="page">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>Empowering Farmers<br>with Quality Supplies</h1>
+      <p>Trusted tools & equipment for modern agriculture</p>
+      <button class="btn-shop" onclick="showPage('products')">Shop Now</button>
+    </div>
+  </div>
+  <div class="ticker">⚙️ We also provide repairing service &nbsp;|&nbsp; 📦 Fast Delivery across Karnataka &nbsp;|&nbsp; ✅ Genuine Products Guaranteed</div>
+  <div class="featured-section">
+    <div class="section-title">Featured Products</div>
+    <div class="featured-grid">
+      <div class="feat-card" onclick="showPage('products')"><div class="image"><img src="images/SAM 143R2.jpeg"></div><p>Backpack Grass Cutter</p></div>
+      <div class="feat-card" onclick="showPage('products')"><div class="image"><img src="images/pump.jpeg"></div><p>Water Pumpset (4-stroke)</p></div>
+      <div class="feat-card" onclick="showPage('products')"><div class="image"><img src="images/SAM G45.jpeg"></div><p>Gasoline Grass Cutter</p></div>
+      <div class="feat-card" onclick="showPage('products')"><div class="image"><img src="images/Sam htp 30.jpeg"></div><p>Water Pumpset (2-stroke)</p></div>
+      <div class="feat-card" onclick="showPage('products')"><div class="image"><img src="images/Honda engine 30.jpeg"></div><p>Honda Engine (GX-80)</p></div>
+      <div class="feat-card" onclick="showPage('products')"><div class="image"><img src="images/hand spray 1ltr.jpeg"></div><p>Hand Sprayers</p></div>
+    </div>
+  </div>
+  <div class="main-footer">We also provide repairing service &nbsp;|&nbsp; © 2024 Saakshi Agro. All rights reserved.</div>
+</div>
+
+<!-- PRODUCTS PAGE -->
+<div id="products-page" class="page">
+  <div class="product-layout">
+    <div class="sidebar">
+      <h3>Categories</h3>
+      <div class="cat-item active" onclick="filterCat(this,'all')">Popular</div>
+      <div class="cat-item" onclick="filterCat(this,'pump')">Pumps</div>
+      <div class="cat-item" onclick="filterCat(this,'cutting')">Cutting & Harvesting</div>
+      <div class="cat-item" onclick="filterCat(this,'engine')">Engines</div>
+      <div class="cat-item" onclick="filterCat(this,'sprayer')">Sprayers</div>
+      <div class="cat-item" onclick="filterCat(this,'accessory')">Accessories & Attachments</div>
+      <div class="cat-item" onclick="filterCat(this,'sowing')">Sowing & Planting</div>
+      <div class="cat-item" onclick="filterCat(this,'land')">Land Preparation & Tillage</div>
+    </div>
+    <div class="product-main">
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" id="prod-search" placeholder="Search Here" oninput="renderProducts()" />
+      </div>
+      <div class="section-title">Products</div>
+      <div class="product-list" id="product-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- OFFERS PAGE -->
+<div id="offers-page" class="page">
+  <div class="offers-hero">
+    <div class="offers-hero-content">
+      <div class="offer-badge">🔥 Limited Time Deal</div>
+      <h2>BIG SAVINGS ON ELECTRIC ENGINES!</h2>
+      <div class="big-pct">20%</div>
+      <div class="off-label">OFF ON ELECTRIC ENGINES</div>
+      <div class="valid">OFFER VALID AT</div>
+      <div class="brand-name">SAAKSHI AGRO</div>
+      <div class="hurry">— LIMITED TIME ONLY! HURRY UP! —</div>
+    </div>
+  </div>
+  <div class="offer-cards-section">
+    <div class="section-title">All Current Offers</div>
+    <div class="offer-cards">
+      <div class="offer-card"><div class="emoji">⚡</div><h4>Electric Engines</h4><div class="disc">20% OFF</div><p>Single & three phase motors. Limited stock available.</p><div class="valid-till">Valid till 31 Dec 2024</div></div>
+      <div class="offer-card"><div class="emoji">💧</div><h4>Water Pumps</h4><div class="disc">15% OFF</div><p>HTP & regular pumpsets. Monsoon season special.</p><div class="valid-till">Valid till 15 Dec 2024</div></div>
+      <div class="offer-card"><div class="emoji">🌿</div><h4>Hand Sprayers</h4><div class="disc">10% OFF</div><p>All types of agricultural sprayers. Buy 2 get extra 5%.</p><div class="valid-till">Valid till 20 Dec 2024</div></div>
+      <div class="offer-card"><div class="emoji">🔧</div><h4>Service Package</h4><div class="disc">FREE</div><p>Free servicing on any engine purchase above ₹5000.</p><div class="valid-till">Ongoing offer</div></div>
+      <div class="offer-card"><div class="emoji">🚜</div><h4>Mini Tillers</h4><div class="disc">12% OFF</div><p>2-stroke mini tillers ideal for small farms.</p><div class="valid-till">Valid till 25 Dec 2024</div></div>
+      <div class="offer-card"><div class="emoji">📦</div><h4>Free Delivery</h4><div class="disc">₹0</div><p>Free delivery on orders above ₹2000 within 50km.</p><div class="valid-till">Ongoing offer</div></div>
+    </div>
+  </div>
+  <div class="main-footer">© 2024 Saakshi Agro. All rights reserved.</div>
+</div>
+
+<!-- REVIEWS PAGE -->
+<div id="reviews-page" class="page">
+  <div class="review-hero">
+    <button class="btn-write-review" onclick="document.getElementById('write-review').scrollIntoView({behavior:'smooth'})">Write a Review</button>
+  </div>
+  <div class="rating-summary">
+    <div>
+      <span class="big-rating">4.8</span><span style="font-size:18px;color:#888">/5.0</span>
+      <div class="stars">★★★★★</div>
+      <div class="rating-label">TOTAL: 85 Reviews</div>
+    </div>
+    <div style="flex:1;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="font-size:12px;width:14px;">5</span>
+        <div style="flex:1;background:#ddd;border-radius:4px;height:8px;"><div style="width:80%;background:var(--gold);border-radius:4px;height:100%;"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="font-size:12px;width:14px;">4</span>
+        <div style="flex:1;background:#ddd;border-radius:4px;height:8px;"><div style="width:12%;background:var(--gold);border-radius:4px;height:100%;"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="font-size:12px;width:14px;">3</span>
+        <div style="flex:1;background:#ddd;border-radius:4px;height:8px;"><div style="width:5%;background:var(--gold);border-radius:4px;height:100%;"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:12px;width:14px;">2</span>
+        <div style="flex:1;background:#ddd;border-radius:4px;height:8px;"><div style="width:3%;background:var(--gold);border-radius:4px;height:100%;"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-section">
+    <div class="section-title">Customer Reviews</div>
+    <div class="reviews-grid" id="reviews-list">
+      <div class="review-card"><div class="avatar">👤</div><div><div class="review-name">RAMESH</div><div class="review-stars">★★★★★</div><div class="review-text">Good Products, Good Service. I would Highly Recommend</div></div></div>
+      <div class="review-card"><div class="avatar">👤</div><div><div class="review-name">Sunitha</div><div class="review-stars">★★★★☆</div><div class="review-text">Good quality. But bit expensive.</div></div></div>
+      <div class="review-card"><div class="avatar">👤</div><div><div class="review-name">Manjunath</div><div class="review-stars">★★★★★</div><div class="review-text">Excellent service and quick delivery. The pump is working perfectly.</div></div></div>
+      <div class="review-card"><div class="avatar">👤</div><div><div class="review-name">Priya</div><div class="review-stars">★★★★★</div><div class="review-text">Very happy with the sprayer I bought. Good quality product!</div></div></div>
+    </div>
+  </div>
+  <div class="write-review-section" id="write-review">
+    <h3>✍️ Write your Review</h3>
+    <div class="review-form">
+      <div>
+        <label style="font-size:13px;font-weight:600;margin-bottom:6px;display:block;">ENTER YOUR NAME</label>
+        <input type="text" id="rv-name" placeholder="Name:" />
+      </div>
+      <div>
+        <label style="font-size:13px;font-weight:600;margin-bottom:6px;display:block;">Choose Ratings</label>
+        <select id="rv-rating">
+          <option value="5">★★★★★ 5 Stars</option>
+          <option value="4">★★★★☆ 4 Stars</option>
+          <option value="3">★★★☆☆ 3 Stars</option>
+          <option value="2">★★☆☆☆ 2 Stars</option>
+          <option value="1">★☆☆☆☆ 1 Star</option>
+        </select>
+        <textarea id="rv-text" placeholder="Write review..." style="margin-top:10px;"></textarea>
+      </div>
+    </div>
+    <button class="btn-submit" onclick="submitReview()">SUBMIT REVIEW</button>
+  </div>
+  <div class="main-footer">© 2024 Saakshi Agro. All rights reserved.</div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact-page" class="page">
+  <div class="contact-hero">
+    <div class="contact-hero-text">
+      <h2>Contact Us</h2>
+      <p>We're here to help!</p>
+    </div>
+  </div>
+  <div class="contact-info-row">
+    <div class="contact-info-card"><div class="icon">📞</div><h4>Phone</h4><p>+91 XXXXX XXXXX</p></div>
+    <div class="contact-info-card"><div class="icon">✉️</div><h4>Email</h4><p>saakshiagro@email.com</p></div>
+    <div class="contact-info-card"><div class="icon">📍</div><h4>Address</h4><p>1 Asham Traders Building, NH66, Near Canara Bank, Katpadi, Karnataka, India</p></div>
+  </div>
+  <div class="contact-bottom">
+    <div class="map-placeholder">
+      <div>🗺️</div>
+      <p>Saakshi Agro, Katpadi, Karnataka</p>
+      <p style="font-size:12px;">Near Canara Bank, NH66</p>
+    </div>
+    <div class="message-form">
+      <h3>Send Us a Message</h3>
+      <input type="text" placeholder="Your Name" id="ct-name" />
+      <input type="email" placeholder="Email" id="ct-email" />
+      <input type="tel" placeholder="Phone no." id="ct-phone" />
+      <textarea placeholder="Your Message" id="ct-msg"></textarea>
+      <button class="btn-submit" onclick="sendMessage()" style="width:100%;">Send Message</button>
+    </div>
+  </div>
+  <div class="contact-footer">⚙️ We also provide repairing service &nbsp;|&nbsp; © 2024 Saakshi Agro</div>
+</div>
+
+<!-- CART PAGE -->
+<div id="cart-page" class="page">
+  <div style="padding:20px 32px 0;"><div class="section-title">🛒 Your Cart</div></div>
+  <div class="cart-layout">
+    <div id="cart-items-container"></div>
+    <div class="order-summary" id="order-summary">
+      <h3>Order Summary</h3>
+      <div id="summary-rows"></div>
+      <button class="btn-buy-now" onclick="placeOrder()">BUY NOW</button>
+    </div>
+  </div>
+  <div class="main-footer">© 2024 Saakshi Agro. All rights reserved.</div>
+</div>
+<script src="saakshi-script.js"></script>
+    </body>
+</HTML>
